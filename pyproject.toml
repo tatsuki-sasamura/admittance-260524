@@ -9,6 +9,7 @@ description = "Admittance vs. contact-force analysis of a piezo plate (HIOKI IM7
 requires-python = ">=3.10"
 dependencies = [
     "numpy",
+    "scipy",
     "matplotlib",
     "scienceplots",
 ]
