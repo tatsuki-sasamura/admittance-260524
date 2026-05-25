@@ -1,0 +1,40 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Unit test / coverage reports
+.pytest_cache/
+.coverage
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Claude Code
+.claude/
+
+# Output figures (reproducible from experiments/)
+plots/
+output/
+*.png
+*.pdf
+*.svg
+
+# Raw data lives on OneDrive, never in the repo
+*.CSV
+*.csv
+*.BMP
+*.bmp
