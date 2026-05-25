@@ -51,7 +51,7 @@ def _plot_window(window: str, out_dir: Path) -> Path:
 
     panels = [
         (ax_mag, lambda s: s.mag_y * S_TO_MS, r"$|Y|$ (mS)", "(a)"),
-        (ax_ph, lambda s: s.phase_deg, r"$\arg Y$ (deg)", "(b)"),
+        (ax_ph, lambda s: s.phase_y_deg, r"$\arg Y$ (deg)", "(b)"),
         (ax_g, lambda s: s.conductance * S_TO_MS, r"$G$ (mS)", "(c)"),
         (ax_b, lambda s: s.susceptance * S_TO_MS, r"$B$ (mS)", "(d)"),
     ]

@@ -5,10 +5,19 @@ at the row labelled ``"No.","FREQ[Hz]",...``. We locate that header row
 by name (robust to header-length changes), then read frequency, admittance
 magnitude ``Y[S]`` and ``PHASE[deg]`` by column name.
 
-The complex admittance is reconstructed as ``Y = |Y| * exp(j*phase)`` so the
-real (conductance G) and imaginary (susceptance B) parts are available:
+**Phase sign convention.** On this instrument the exported ``PHASE[deg]``
+is the *impedance* phase, not the admittance phase (confirmed empirically:
+off-resonance the piezo is dominated by its clamped capacitance C0, whose
+admittance phase is near +90 deg, yet the file reports about -90 deg — the
+impedance phase of a capacitor). Since Z = 1/Y, the admittance phase is the
+negative of the stored value:
 
-    G = |Y| cos(phase)      B = |Y| sin(phase)
+    phase_y = -phase_z
+
+The complex admittance ``Y = |Y| * exp(j*phase_y)`` then gives
+
+    G = Re(Y) = |Y| cos(phase_y) = |Y| cos(phase_z)   (cos is even -> unchanged)
+    B = Im(Y) = |Y| sin(phase_y) = -|Y| sin(phase_z)  (sign flips)
 """
 
 from __future__ import annotations
@@ -32,18 +41,23 @@ class Sweep:
     time: str            # original acquisition time HHMMSS
     path: Path
     freq_hz: np.ndarray
-    mag_y: np.ndarray    # |Y|  (S)
-    phase_deg: np.ndarray
+    mag_y: np.ndarray        # |Y|  (S)
+    phase_z_deg: np.ndarray  # raw PHASE[deg] from the file = IMPEDANCE phase
+
+    @property
+    def phase_y_deg(self) -> np.ndarray:
+        """Admittance phase (deg) = -(impedance phase)."""
+        return -self.phase_z_deg
 
     @property
     def conductance(self) -> np.ndarray:
-        """G = Re(Y) = |Y| cos(phase)  (S)."""
-        return self.mag_y * np.cos(np.deg2rad(self.phase_deg))
+        """G = Re(Y) = |Y| cos(phase_y)  (S)."""
+        return self.mag_y * np.cos(np.deg2rad(self.phase_y_deg))
 
     @property
     def susceptance(self) -> np.ndarray:
-        """B = Im(Y) = |Y| sin(phase)  (S)."""
-        return self.mag_y * np.sin(np.deg2rad(self.phase_deg))
+        """B = Im(Y) = |Y| sin(phase_y)  (S)."""
+        return self.mag_y * np.sin(np.deg2rad(self.phase_y_deg))
 
 
 def _to_float(token: str) -> float:
@@ -82,7 +96,7 @@ def read_csv(path: Path) -> Sweep:
         path=path,
         freq_hz=np.asarray(freq),
         mag_y=np.asarray(mag),
-        phase_deg=np.asarray(phase),
+        phase_z_deg=np.asarray(phase),
     )
 
 

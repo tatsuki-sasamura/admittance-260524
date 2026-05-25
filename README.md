@@ -61,7 +61,10 @@ contact-force series, coloured dark→bright with increasing `d`:
 | (d) | `B` | susceptance = Im(Y) = `|Y|·sin φ` (mS) |
 
 `G` and `B` are reconstructed from the CSV's `Y[S]` magnitude and
-`PHASE[deg]` columns.
+`PHASE[deg]` columns. **Note:** on this instrument `PHASE[deg]` is the
+*impedance* phase, so the admittance phase used here is its negative
+(`phase_y = -PHASE`). This flips the sign of `arg Y` and `B`; `|Y|` and `G`
+are unaffected. See `io_hioki.py` for the full derivation.
 
 ## Style
 
